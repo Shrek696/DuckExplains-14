@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck visits a theme park
+  5. Card 2        Session = one connected visit
+  6. Card 3        Does the website remember you?
+  7. Card 4        Active or expired?
+  8. Card 5        Can a session end?
+  9. Card 6        Session = one connected visit
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a session? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a session?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="browser" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/><path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/><circle cx="15" cy="18" r="4" fill="#ff4438"/><circle cx="27" cy="18" r="4" fill="#ffd91a"/><circle cx="39" cy="18" r="4" fill="#4fdc6b"/><rect x="49" y="13" width="41" height="10" rx="5" fill="#fff"/></symbol>
+    <symbol id="cart" viewBox="0 0 100 100"><path d="M24 28H94L86 62H32Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/><path d="M30.5 54H88L86 62H32Z" fill="#000" opacity=".17"/><path d="M42 36L45 54M59 36V54M76 36L73 54" fill="none" stroke="#0b0d14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13H16Q19 13 20 16L33 74H85" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="87" r="9" fill="#7d8798"/><circle cx="77" cy="87" r="9" fill="#7d8798"/><circle cx="41" cy="87" r="3.5" fill="#fff"/><circle cx="77" cy="87" r="3.5" fill="#fff"/></symbol>
+    <symbol id="fries" viewBox="0 0 100 100"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></symbol>
+    <symbol id="gate" viewBox="0 0 100 100"><path d="M23 40Q40 38 47 26V88H23M77 40Q60 38 53 26V88H77M23 72H47M53 72H77M31 40V88M39 36V88M61 36V88M69 40V88" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="52" width="18" height="15" rx="4" fill="#ffc247"/><path d="M50 57V61" stroke="#0b0d14" stroke-width="4" stroke-linecap="round"/><path d="M4 26H20V94H4ZM80 26H96V94H80Z" fill="#7d8798"/><path d="M14 26H20V94H14ZM90 26H96V94H90Z" fill="#000" opacity=".17"/><rect x="1" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="1" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><circle cx="12" cy="11" r="8" fill="var(--accent)"/><circle cx="88" cy="11" r="8" fill="var(--accent)"/><path d="M8 10Q9 7 12 7M84 10Q85 7 88 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="home" viewBox="0 0 100 100"><path d="M70 14H82V38H70Z" fill="#8f4a1c"/><path d="M15 44H85V88Q85 95 78 95H22Q15 95 15 88Z" fill="#fff"/><path d="M15 82Q50 90 85 82V88Q85 95 78 95H22Q15 95 15 88Z" fill="#000" opacity=".17"/><path d="M50 11L92 47H8Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="8" stroke-linejoin="round"/><path d="M8 43H92Q96 47 92 51H8Q4 47 8 43Z" fill="#000" opacity=".17"/><path d="M27 64Q27 58 33 58H42Q48 58 48 64V95H27Z" fill="#cf8a48"/><circle cx="42.5" cy="78" r="2.5" fill="#ffd91a"/><rect x="57" y="59" width="20" height="18" rx="3" fill="#3fd8ff"/><path d="M67 59V77M57 68H77" stroke="#b9bcc4" stroke-width="3"/></symbol>
+    <symbol id="openGate" viewBox="0 0 100 100"><path d="M23 40Q29 38 32 30V94L23 88M77 40Q71 38 68 30V94L77 88M23 72L32 76M77 72L68 76M27.5 39V90M72.5 39V90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 26H20V94H4ZM80 26H96V94H80Z" fill="#7d8798"/><path d="M14 26H20V94H14ZM90 26H96V94H90Z" fill="#000" opacity=".17"/><rect x="1" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="1" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><circle cx="12" cy="11" r="8" fill="var(--accent)"/><circle cx="88" cy="11" r="8" fill="var(--accent)"/><path d="M8 10Q9 7 12 7M84 10Q85 7 88 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="shop" viewBox="0 0 100 100"><path d="M10 30H90V88Q90 95 83 95H17Q10 95 10 88Z" fill="#cf8a48"/><path d="M10 84Q50 92 90 84V88Q90 95 83 95H17Q10 95 10 88Z" fill="#000" opacity=".17"/><path d="M10 40H90V52H10Z" fill="#000" opacity=".2"/><rect x="18" y="55" width="36" height="25" rx="3" fill="#3fd8ff"/><path d="M24 70L33 61" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M62 60Q62 55 67 55H77Q82 55 82 60V95H62Z" fill="#8f4a1c"/><circle cx="76.5" cy="76" r="2.5" fill="#ffd91a"/><rect x="4" y="8" width="92" height="12" rx="5" fill="#7d8798"/><path d="M4 16H22.4V38A9.2 9.2 0 0 1 4 38Z" fill="var(--accent)"/><path d="M22.4 16H40.8V38A9.2 9.2 0 0 1 22.4 38Z" fill="#fff"/><path d="M40.8 16H59.2V38A9.2 9.2 0 0 1 40.8 38Z" fill="var(--accent)"/><path d="M59.2 16H77.6V38A9.2 9.2 0 0 1 59.2 38Z" fill="#fff"/><path d="M77.6 16H96V38A9.2 9.2 0 0 1 77.6 38Z" fill="var(--accent)"/><path d="M4 34H96V38A9.2 9.2 0 0 1 77.6 38A9.2 9.2 0 0 1 59.2 38A9.2 9.2 0 0 1 40.8 38A9.2 9.2 0 0 1 22.4 38A9.2 9.2 0 0 1 4 38Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="ticket" viewBox="0 0 100 100"><path d="M10 24H90Q97 24 97 31V41A9 9 0 0 0 97 59V69Q97 76 90 76H10Q3 76 3 69V59A9 9 0 0 0 3 41V31Q3 24 10 24Z" fill="var(--accent)"/><path d="M3 65Q50 72 97 65V69Q97 76 90 76H10Q3 76 3 69Z" fill="#000" opacity=".17"/><path d="M68 31V69" stroke="#0b0d14" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8.5"/><path d="M39 33L44 44L56 45L47 53L50 65L39 58.5L28 65L31 53L22 45L34 44Z" fill="#fff"/><path d="M80 40V60" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M10 34Q10 30 14 30H22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a session?">
+
+  <section id="card-1">
+    <h1>The duck visits a theme park</h1>
+    <svg class="scene" viewBox="0 0 400 260" aria-hidden="true">
+      <g class="before"><use href="#gate" x="163" y="0" width="234" height="234"/></g><g class="after"><use href="#openGate" x="163" y="0" width="234" height="234"/></g><g class="hopper"><use href="#duck" x="-12" y="39" width="194" height="194"/></g><g class="after appear"><use href="#ticket" x="75" y="110" width="125" height="125"/></g>
+    </svg>
+    <button class="action-btn">Enter</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-2">
+    <h2>Session = one connected visit</h2>
+    <svg class="scene" viewBox="0 0 400 310" aria-hidden="true">
+      <use href="#browser" x="74" y="-12" width="300" height="300"/><g class="visitor"><g class="hopper"><use href="#duck" x="0" y="81" width="170" height="170"/></g></g><g class="after appear"><use href="#ticket" x="234" y="140" width="132" height="132"/><circle cx="161" cy="286" r="10" fill="#50ed90"/><text class="number-word " x="223" y="295" font-size="31">Active</text></g>
+    </svg>
+    <button class="action-btn">Start session</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>Does the website remember you?</h2>
+    <div class="big-paper">
+      <button class="paper-line" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#home" x="0" y="0" width="100" height="100"/></svg><b>Home</b></button>
+      <button class="paper-line" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shop" x="0" y="0" width="100" height="100"/></svg><b>Shop</b></button>
+      <button class="paper-line" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cart" x="0" y="0" width="100" height="100"/></svg><b>Cart</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 235" aria-hidden="true">
+      <g class="home"><use href="#home" x="151" y="10" width="223" height="223"/></g><g class="shop"><use href="#shop" x="151" y="10" width="223" height="223"/></g><g class="cart"><use href="#fries" x="227" y="0" width="103" height="103"/><use href="#cart" x="155" y="26" width="210" height="210"/></g><g class="hopper"><use href="#duck" x="0" y="6" width="205" height="205"/></g><use href="#ticket" x="55" y="117" width="127" height="127"/>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Active or expired?</h2>
+    <svg class="scene" viewBox="0 0 400 230" aria-hidden="true">
+      <g class="v0"><use href="#openGate" x="171" y="4" width="220" height="220"/></g><g class="v1"><use href="#gate" x="171" y="4" width="220" height="220"/></g><svg x="35" y="-8" width="106" height="106" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7d8798"/><circle cx="50" cy="50" r="37" fill="#fff"/><path d="M14.5 60Q50 74 85.5 60A37 37 0 0 1 14.5 60Z" fill="#000" opacity=".13"/><path d="M50 19V24M50 76V81M19 50H24M76 50H81" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/><g class="clock-hour"><path d="M50 50L64 58" stroke="#0b0d14" stroke-width="7" stroke-linecap="round"/></g><g class="clock-minute"><path d="M50 50V29" stroke="#0b0d14" stroke-width="6" stroke-linecap="round"/></g><circle cx="50" cy="50" r="6" fill="var(--accent)"/></svg><g class="pass"><use href="#ticket" x="0" y="77" width="166" height="166"/></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Active</button>
+      <button data-side="1" aria-pressed="false">Expired</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Can a session end?</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="260"/></g></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="right-answer" data-feedback="Right! Logout or timeout can end it.">Yes</button>
+      <button id="wrong-answer" data-feedback="Nope. Sessions can expire.">No</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#ticket" x="161" y="276" width="66" height="66"/>
+    </svg>
+    <h2>Session = one connected visit</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../index.html">All lessons</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>Five more programming words learned!</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
