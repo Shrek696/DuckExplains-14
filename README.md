@@ -112,6 +112,7 @@ They do not save personal information.
 - [Part 15](https://shrek696.github.io/DuckExplains-15/): how programming languages work
 - [Part 16](https://shrek696.github.io/DuckExplains-16/): how code becomes an app
 - [Part 17](https://shrek696.github.io/DuckExplains-17/): how websites talk to servers
+- [Part 18](https://shrek696.github.io/DuckExplains-18/): how databases work
 
 ---
 
