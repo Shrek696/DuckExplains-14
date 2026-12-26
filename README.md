@@ -110,6 +110,7 @@ They do not save personal information.
 - [Part 13](https://shrek696.github.io/DuckExplains-13/): operators, comparisons,
   logic, parameters and return
 - [Part 15](https://shrek696.github.io/DuckExplains-15/): how programming languages work
+- [Part 16](https://shrek696.github.io/DuckExplains-16/): how code becomes an app
 
 ---
 
