@@ -109,6 +109,7 @@ They do not save personal information.
   booleans, objects and bugs
 - [Part 13](https://shrek696.github.io/DuckExplains-13/): operators, comparisons,
   logic, parameters and return
+- [Part 15](https://shrek696.github.io/DuckExplains-15/): how programming languages work
 
 ---
 
